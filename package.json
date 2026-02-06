@@ -1,0 +1,13 @@
+{
+  "name": "bunny-hop",
+  "version": "1.0.0",
+  "description": "Kawaii 2D platformer PWA featuring a cute bunny",
+  "private": true,
+  "scripts": {
+    "generate": "node generate-assets.js",
+    "serve": "npx serve ."
+  },
+  "optionalDependencies": {
+    "canvas": "^2.11.2"
+  }
+}

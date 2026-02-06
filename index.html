@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#FF88B8">
+  <meta name="description" content="Bunny Hop - A cute kawaii platformer!">
+  <title>Bunny Hop!</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Rotate prompt for portrait mobile -->
+  <div id="rotate-prompt">
+    <div class="icon">📱↔️</div>
+    <p>Please rotate your device<br>to landscape mode!</p>
+  </div>
+
+  <!-- Loading screen -->
+  <div id="loading">
+    <h1 class="bounce">🐰</h1>
+    <p>Loading...</p>
+  </div>
+
+  <!-- Game -->
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+  </div>
+
+  <!-- Touch Controls -->
+  <div id="touch-controls">
+    <button id="btn-left" class="touch-btn" aria-label="Move left">◀</button>
+    <button id="btn-right" class="touch-btn" aria-label="Move right">▶</button>
+    <button id="btn-jump" class="touch-btn" aria-label="Jump">Jump</button>
+  </div>
+
+  <script src="js/game.js"></script>
+  <script>
+    // Register service worker
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js')
+          .then(reg => console.log('SW registered:', reg.scope))
+          .catch(err => console.log('SW registration failed:', err));
+      });
+    }
+  </script>
+</body>
+</html>
